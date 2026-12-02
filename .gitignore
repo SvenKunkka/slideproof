@@ -1,0 +1,17 @@
+.venv/
+.runtime/
+__pycache__/
+qa/.work*/
+.DS_Store
+
+
+# Local slide decks, generated exports, and review data
+qa/evidence/
+qa/samples/
+*.ppt
+*.pptx
+*.pdf
+*.sqlite*
+.env
+.env.*
+*.log

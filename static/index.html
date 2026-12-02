@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183346"><title>Slideproof · 演示文稿翻译</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body><header class="mast"><div class="mastin"><button id="homeLink" class="wordmark" aria-label="Slideproof 首页"><span class="mark" aria-hidden="true"></span>Slideproof</button><span class="local"><i></i>本机工作区</span></div></header>
+<div role="alert" id="alert" hidden></div>
+<main id="home"><div class="intro"><h1>演示文稿翻译</h1><p>上传自己的幻灯片，逐页审校译文与版式。</p></div>
+<section class="importer" aria-label="导入演示文稿"><div class="upload"><h2>原始演示文稿</h2>
+<label class="drop" id="drop"><input id="file" type="file" accept=".pptx,.ppt"><span class="sheetIcon" aria-hidden="true"><i></i><b></b></span><strong id="fileLabel">选择或拖入演示文稿</strong><span>PPTX 或 PPT，最大 64 MB</span></label></div>
+<div class="languageForm"><h2>翻译设置</h2><label class="field">原稿语言<select id="source"></select></label>
+<fieldset><legend>目标语言 <small>可多选</small></legend><div id="targets" class="choices"></div><p class="hint" id="engineNames"></p></fieldset>
+<details><summary>保留术语</summary><label class="field">每行一个型号、品牌或原样保留的词<textarea id="terms" rows="3" placeholder="例如 AuroraLab"></textarea></label></details>
+<button class="primary" id="choose">选择文件并翻译</button><p id="importStatus" class="hint" role="status">选定语言后，上传即开始本机翻译。</p></div></section>
+<section class="recentSec"><h2>最近工程</h2><div id="recent"></div></section><footer>Apple 本机翻译 · OPUS-MT 离线模型</footer></main>
+<main id="editor" hidden><div class="editTitle"><div><button class="back" id="back">‹ 所有工程</button><h1 id="projectName"></h1></div><a id="original" class="subLink">下载原稿</a></div>
+<section class="bar"><div class="tabs" id="tabs" role="group" aria-label="预览语言"></div><div class="export"><label for="exportLang">导出</label><select id="exportLang"></select><button id="pptx">PPTX</button><button id="pdf">PDF</button></div></section>
+<div class="progressRow"><progress id="meter"></progress><span id="progress" role="status"></span><button class="linkBtn" id="locateError" hidden>定位失败段落</button></div>
+<div class="desk"><aside class="pages"><h2>幻灯片</h2><div id="pageList"></div></aside><section class="workbench"><div class="canvasbar"><label>幻灯片 <select id="pageSelect"></select></label><span id="previewStatus" role="status"></span></div>
+<div class="mat"><div id="stage"><img id="raster" alt="当前幻灯片的本机排版预览"><div id="hotspots"></div></div></div>
+<div class="canvasFoot"><span id="dimensions"></span><button id="retryPage" class="linkBtn">重译本页未审段落</button></div><p class="hint" id="coverage"></p></section>
+<aside class="inspector"><h2>段落审校</h2><label class="field">当前段落<select id="paragraph"></select></label><div id="form"><label class="field">原文<span id="originalText" class="readText"></span></label><label class="field" id="targetLabel">译文<textarea id="translated" rows="4"></textarea></label>
+<div class="settings" id="settings"><label class="field">字号（pt）<input id="fontSize" title="字号由母版继承时，输入框默认显示 18 pt。手动输入可指定实际导出字号。" type="number" min="1" max="400" step="0.1"></label><div id="geometry"><label class="field">横坐标<input type="number" id="x" step="0.1"></label><label class="field">纵坐标<input type="number" id="y" step="0.1"></label><label class="field">框宽<input type="number" id="w" step="0.1" min="1"></label><label class="field">框高<input type="number" id="h" step="0.1" min="1"></label></div></div>
+<p id="objectHint" class="hint"></p><p id="segmentStatus" role="status"></p><button id="save" class="primary">保存并审定</button><button id="retryOne" class="linkBtn">重译此段</button></div>
+<p id="emptyInfo" class="hint"></p></aside></div></main></body></html>
